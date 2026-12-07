@@ -1,5 +1,5 @@
 import { completeSaveTransitionButton, hotdogButtonElement } from "./elements";
-import { evloop, hdnw, hds, shouldQuitEventLoop } from "./game";
+import { evloop, hdnw, hds, inHdc2Instance, shouldQuitEventLoop } from "./game";
 import { enterBuyMode, Mode, setMode, setTransitionMode } from "./mode";
 import { NotificationDismissalMode, NotificationProminence, notify } from "./notify";
 import { compileSave, DEFAULT_SAVE_DATA, HDCOldSaveData, loadFromSave, save } from "./save";
@@ -51,7 +51,7 @@ const exitTransitionMode = async () => {
   const newSave = compileSave()
 
   // Save
-  await save(newSave)
+  if (!inHdc2Instance()) await save(newSave);
 
   // Enter the buying mode & restart the event loop
   enterBuyMode()

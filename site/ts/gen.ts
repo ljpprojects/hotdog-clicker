@@ -3,8 +3,8 @@
  * Your genocide score serves no other purpose than to derive your genocide
  * level (L).
  *
- * One μG = 1000mG.
- * One mG = 1000G.
+ * One G = 1000mG.
+ * One mG = 1000μG.
  *
  * | Genocide Score | Level         |
  * | -------------- | ------------- |

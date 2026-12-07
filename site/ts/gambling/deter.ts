@@ -22,8 +22,6 @@ import { wait } from "../utils";
 
 document.addEventListener("mousemove", (e) => {
   mouse = [e.clientX, e.clientY];
-
-  console.log(mouse)
 });
 
 const targets = [

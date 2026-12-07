@@ -174,9 +174,6 @@ export const settingsNumberDigitsOptionElement: HTMLInputElement =
 export const settingsNumberDigitsDisplayElement: HTMLSpanElement =
   document.querySelector("#numberDigitsDisplay")!;
 
-export const settingsShowTaxPopupOptionElement: HTMLInputElement =
-  document.querySelector("#showTaxPopup")!;
-
 export const slotBoxes: [HTMLSpanElement, HTMLSpanElement, HTMLSpanElement] = [
   document.querySelector("#slot-1")!,
   document.querySelector("#slot-2")!,

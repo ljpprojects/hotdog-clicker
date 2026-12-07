@@ -10,7 +10,7 @@ import {
   spinSlotsButton,
 } from "../elements";
 
-import { formatter, hdnw, hds } from "../game";
+import { formatter, hdnw, hds, inHdc2Instance } from "../game";
 import { enterBuyMode, enterFreezeMode } from "../mode";
 
 import {
@@ -318,7 +318,7 @@ spinSlotsButton.addEventListener("click", async () => {
   shadowSave.hdc += amountWon;
   shadowSave.hdnw += amountWon;
 
-  await save(shadowSave);
+  if (!inHdc2Instance()) await save(shadowSave);
 
   let i = 0;
   let id = setInterval(async () => {

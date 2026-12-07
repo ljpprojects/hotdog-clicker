@@ -3,29 +3,10 @@ import { GeneralBinding } from "../Binding";
 import {
   decimalPrecisionElementSet,
   gamblingEnabledValue,
-  leaderboardPlacesElementSet,
   numberFormatValue,
-  soundsEnabledValue,
 } from "./elements";
 
 export type SettingBinding<T> = GeneralBinding<T, T>;
-
-export const soundEnabledBinding: SettingBinding<boolean> = new GeneralBinding({
-  backing: false, // massive performance hit if this is on for some reason
-
-  setfn(enable, dispatcher?) {
-    this.value = enable;
-
-    // Update display
-    soundsEnabledValue.checked = enable;
-  },
-
-  getfn(dispatcher?) {
-    return this.value!;
-  },
-});
-
-let i = 0;
 
 export const gamblingEnabledBinding: SettingBinding<boolean> =
   new GeneralBinding({
@@ -79,25 +60,3 @@ export const decimalPrecisionBinding: SettingBinding<number> =
       return this.value!;
     },
   });
-
-export const ldbdPlacesBinding: SettingBinding<number> = new GeneralBinding({
-  backing: 15,
-
-  setfn(places, dispatcher?) {
-    if (places < 3 || places > 40) {
-      return;
-    }
-
-    this.value = places;
-
-    // Update display
-    leaderboardPlacesElementSet.value.valueAsNumber =
-      leaderboardPlacesElementSet.value.valueAsNumber;
-    leaderboardPlacesElementSet.display.textContent =
-      leaderboardPlacesElementSet.value.valueAsNumber.toFixed(0);
-  },
-
-  getfn(dispatcher?) {
-    return this.value!;
-  },
-});

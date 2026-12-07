@@ -58,6 +58,7 @@ import {
   franchisesOwned,
   hdps,
   hds,
+  inHdc2Instance,
   plantationPrice,
   plantationRate,
   plantationsOwned,
@@ -126,7 +127,7 @@ openMainMenuButton.addEventListener("click", document.oncontextmenu);
 closeMainMenuButton.addEventListener("click", closeMainMenu);
 
 window.addEventListener("visibilitychange", async () => {
-  if (document.visibilityState === "hidden") {
+  if (document.visibilityState === "hidden" && !inHdc2Instance()) {
     await save();
   }
 });

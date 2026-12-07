@@ -2,7 +2,7 @@
 // down after splitting)
 
 import { GeneralBinding } from "../Binding";
-import { formatter, hdnw, hds } from "../game";
+import { formatter, hdnw, hds, inHdc2Instance } from "../game";
 import { enterBuyMode, enterFreezeMode } from "../mode";
 import {
   NotificationDismissalMode,
@@ -473,7 +473,7 @@ const stand = async () => {
     blackjackGameAudio.pause();
     blackjackGameAudio.currentTime = 0;
 
-    await save();
+    if (!inHdc2Instance()) await save();
   } else {
     const splitHands = blackjackState.splitHands.value;
 
@@ -490,7 +490,7 @@ const stand = async () => {
       blackjackState = calculateWinState(blackjackState);
 
       await calculatePayout(); // Resolves when notification is closed
-      await save();
+      if (!inHdc2Instance()) await save();
 
       blackjackState.winState = BlackJackWinState.Undecided;
     }
@@ -509,7 +509,7 @@ const double = async () => {
   // Double wager
 
   hds.value -= blackjackState.wager;
-  await save();
+  if (!inHdc2Instance()) await save();
   blackjackState.wager *= 2;
 
   hit();
@@ -541,7 +541,7 @@ const split = async () => {
   // Deduct wager for the split hand
 
   hds.value -= blackjackState.wager;
-  await save();
+  if (!inHdc2Instance()) await save();
 
   blackjackState.playerHand.value = [
     playerHand[0],
@@ -600,7 +600,7 @@ bjDealButton.addEventListener("click", async () => {
   hds.value -= blackjackState.wager;
 
   // Save to prevent people from just reloading if their hand is bad
-  await save();
+  if (!inHdc2Instance()) await save();
 
   // Hide deal again button
   bjDealAgainButton.classList.add("hide");

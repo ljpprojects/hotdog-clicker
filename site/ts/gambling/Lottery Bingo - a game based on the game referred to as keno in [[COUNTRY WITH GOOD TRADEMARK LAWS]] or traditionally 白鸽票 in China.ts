@@ -2,7 +2,7 @@
 
 import { GeneralBinding } from "../Binding";
 import { playKenoButton } from "../elements";
-import { formatter, hdnw, hds } from "../game";
+import { formatter, hdnw, hds, inHdc2Instance } from "../game";
 import { enterBuyMode, enterFreezeMode } from "../mode";
 import {
   NotificationDismissalMode,
@@ -303,7 +303,7 @@ export const kenoStart = async () => {
   // deduct wager
   hds.value -= kenoState.wager;
 
-  await save();
+  if (!inHdc2Instance()) await save();
 
   kenoState.isInDrawingStage = true;
 

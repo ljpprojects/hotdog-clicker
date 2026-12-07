@@ -5,6 +5,7 @@ import {
   nicknameDialogFormElement,
   nicknameDialogInputElement,
 } from "./elements";
+import { inHdc2Instance } from "./game";
 import { conatainsHtmlTags } from "./html";
 import { updateLeaderboard } from "./leaderboard";
 import {
@@ -25,7 +26,7 @@ export let nickname = PLACEHOLDER_NICKNAME;
 
 export const isValidNickname = (
   nickname: string,
-  allowExcessLength: boolean = true,
+  allowExcessLength: boolean = false,
 ) => {
   const nonEmptyCondition = nickname.trim().length > 0;
   const lengthCondition =
@@ -136,6 +137,9 @@ changeNicknameButton.addEventListener("click", async () => {
 });
 
 export const selectNickname = async (res: ServerSentWorkerData) => {
+  // Nicknames are disabled in HDC2 instances
+  if (await inHdc2Instance()) return;
+
   nickname =
     res.results![0].nickname && isValidNickname(res.results![0].nickname)
       ? res.results![0].nickname
@@ -151,6 +155,8 @@ export const selectNickname = async (res: ServerSentWorkerData) => {
 };
 
 export const setNickname = async (to?: string) => {
+  if (await inHdc2Instance()) return;
+
   nickname = to ?? (await receiveNickname());
 
   if (to == null) {

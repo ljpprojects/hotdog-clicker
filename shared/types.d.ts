@@ -18,7 +18,7 @@ export type LeaderboardData = {
 };
 
 export interface ClientSentWorkerData {
-  action: "report" | "get" | "leaderboard" | "restore" | "ident";
+  action: "report" | "get" | "leaderboard" | "restore" | "ident" | 'ping';
 }
 
 export interface ClientSentWorkerDataReportAction extends ClientSentWorkerData {
@@ -47,7 +47,17 @@ export interface ClientSentWorkerDataRestoreAction
   oldIdentifier: string;
 }
 
-export type ErrorAbbrev = "EAUTH" | "ESNTX" | "EQURY" | "EUNKN";
+// EAUTH: authentication error
+// ESNTX: syntax error
+// EQURY: D1 query error
+// ECNOS: controller does not support this action
+// ECINV: controller is in an invalid state
+export type ErrorAbbrev = "EAUTH"
+  | "ESNTX"
+  | "EQURY"
+  | "ECNOS"
+  | "ECINV"
+  | "EUNKN";
 
 export interface ServerSentWorkerData {
   success: boolean;
@@ -58,5 +68,5 @@ export interface ServerSentWorkerData {
   results?: DBData[] | LeaderboardData[];
   ident?: string;
 
-  [name: string]: any;
+  isIframeResponse?: boolean;
 }

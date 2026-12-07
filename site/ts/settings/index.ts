@@ -2,8 +2,8 @@ import { GeneralBinding } from '../Binding';
 import { abattoirPrice, butcherPrice, cartPrice, factoryPrice, formatter, franchisePrice, hdnw, hdps, hds, plantationPrice, restaurantPrice, standPrice, truckPrice } from '../game';
 import { updateLeaderboard } from '../leaderboard';
 import { deepEqual, deepFreeze, DeepReadonly } from '../utils';
-import { decimalPrecisionBinding, gamblingEnabledBinding, ldbdPlacesBinding, numberFormatBinding, soundEnabledBinding } from './bindings';
-import { numberFormatValue, settingsCancelElement, settingsDialogElement, settingsFormElement } from './elements';
+import { decimalPrecisionBinding, gamblingEnabledBinding, numberFormatBinding } from './bindings';
+import { settingsCancelElement, settingsDialogElement, settingsFormElement } from './elements';
 import './ui';
 
 export type HDCNumberFormat = "standard" | "compact" | "scientific"
@@ -11,23 +11,20 @@ export type HDCNumberFormat = "standard" | "compact" | "scientific"
 export type HDCSettings = {
   decimalPrecision: number;
   numberFormat: HDCNumberFormat;
-  maxLdbdPlaces: number;
   enableGambling: boolean;
-  enableSounds: boolean;
 }
 
 export const DEFAULT_SETTINGS: DeepReadonly<HDCSettings> = Object.freeze({
   decimalPrecision: 2,
   numberFormat: "standard",
   maxLdbdPlaces: 15,
-  enableGambling: false,
-  enableSounds: true,
+  enableGambling: true,
 } as HDCSettings);
 
 export const settings: GeneralBinding<DeepReadonly<HDCSettings>, HDCSettings> = new GeneralBinding({
   backing: structuredClone(DEFAULT_SETTINGS),
 
-  setfn(newSettings, dispatcher?: string) {
+  setfn(newSettings, _dispatcher?: string) {
     // Apply settings
 
     // Exit early if there are no changes
@@ -41,10 +38,8 @@ export const settings: GeneralBinding<DeepReadonly<HDCSettings>, HDCSettings> = 
 
     const {
       enableGambling,
-      enableSounds,
       numberFormat,
       decimalPrecision,
-      maxLdbdPlaces
     } = newSettings;
 
     this.value = newSettings;
@@ -85,8 +80,6 @@ export const settings: GeneralBinding<DeepReadonly<HDCSettings>, HDCSettings> = 
     decimalPrecisionBinding.value = decimalPrecision;
     numberFormatBinding.value = numberFormat;
     gamblingEnabledBinding.value = enableGambling;
-    soundEnabledBinding.value = enableSounds;
-    ldbdPlacesBinding.value = maxLdbdPlaces;
   },
 
   getfn(dispatcher?: string) {
@@ -119,9 +112,7 @@ export const changeSettings = async (): Promise<HDCSettings> => {
       const newSettings: HDCSettings = {
         decimalPrecision: decimalPrecisionBinding.value,
         enableGambling: gamblingEnabledBinding.value,
-        enableSounds: soundEnabledBinding.value,
         numberFormat: numberFormatBinding.value,
-        maxLdbdPlaces: ldbdPlacesBinding.value,
       }
 
       settings.value = newSettings
@@ -136,7 +127,5 @@ export const changeSettings = async (): Promise<HDCSettings> => {
 export const coerceSettings = (o: { [name: string]: any } | undefined): HDCSettings => ({
   decimalPrecision: o?.decimalPrecision ?? o?.numberOfDigits ?? DEFAULT_SETTINGS.decimalPrecision,
   numberFormat: ({ "Normal": "standard", "Compact": "compact", "Scientific": "scientific" })[o?.numberFormat as string] ?? o?.numberFormat ?? DEFAULT_SETTINGS.numberFormat,
-  enableSounds: o?.enableSounds ?? DEFAULT_SETTINGS.enableSounds,
   enableGambling: o?.enableGambling ?? DEFAULT_SETTINGS.enableGambling,
-  maxLdbdPlaces: o?.maxLdbdPlaces ?? DEFAULT_SETTINGS.maxLdbdPlaces
 })

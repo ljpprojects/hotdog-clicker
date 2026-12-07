@@ -1,7 +1,7 @@
 export const pageLoadedGetRandomValues: Function = crypto.getRandomValues;
 
 import { GeneralBinding } from "./Binding";
-import { load, save, wipeTimeoutEnd } from "./save";
+import { load, save } from "./save";
 
 import {
   abattoirButtonElement,
@@ -54,11 +54,39 @@ import {
 import { paytableFill } from "./gambling/Lottery Bingo - a game based on the game referred to as keno in [[COUNTRY WITH GOOD TRADEMARK LAWS]] or traditionally 白鸽票 in China";
 import { init } from "./liquidate";
 import { settings } from "./settings/index";
-import "./sound";
 import "./ui";
 import { checkBuyables } from "./ui";
 import { wait } from "./utils";
 import { updateWealthinessDisplay } from "./wealth";
+
+let pingstat = -1;
+export const inHdc2Instance = (strict: boolean = false): Promise<boolean> => new Promise((res) => {
+  console.log("CHECKING IF IN INSTANCE", strict);
+  if (!strict) return res(window.parent !== window.self);
+  if (pingstat >= 0) return res(pingstat === 1);
+
+  // Once we receiieve an acknowledgement of our ping we can continue
+  const pm = window.onmessage;
+  window.onmessage = (e: MessageEvent<ServerSentWorkerData>) => {
+    if (e.data.isIframeResponse && e.data.success) res(true);
+    pingstat = 1;
+    window.onmessage = pm;
+  };
+
+  // Try to ping the parent, we should receive a response in at most 1 second,
+  // if not then we are NOT in a HDC2 instance (or some other compatible
+  // instance, we are not picky)
+  window.parent.postMessage({
+    action: "ping"
+  }, "*");
+
+  // Wait 1s before we decide that we are not in a HDC2 (or other compatible)
+  // instance
+  wait(1000).then((_) => {
+    pingstat = 0;
+    res(false);
+  });
+});
 
 export const formatter = new SharedMutable(
   new Intl.NumberFormat(navigator.language, {
@@ -665,15 +693,17 @@ setInterval(() => {
   }
 }, 5000);
 
-export const evloop = (time: number) => {
+export const evloop = async (time: number) => {
   if (mode === Mode.FREEZE_MODE) return;
 
-  // First, add the delta-adjusted hdps to the hds
+  // In an iframe (we always assume an iframe state means we are in HDC2) then
+  // HDC2 handles adding our passive income after we create a new time step by
+  // saving
+  if (!await inHdc2Instance()) {
+    // First, add the delta-adjusted hdps to the hds
 
-  const deltaSeconds = (time - lastTime) / 1000;
+    const deltaSeconds = (time - lastTime) / 1000;
 
-  // Only change if there is something to add
-  if (hdps.value * deltaSeconds !== 0) {
     // Add hdps adjusted for the delta
     hds.value += hdps.value * deltaSeconds;
   }
@@ -686,84 +716,30 @@ export const evloop = (time: number) => {
 };
 
 load()
-  .then(() => setInterval(save, 60e3))
   .then(() => requestAnimationFrame(evloop));
 
 // #BeaverMoon 2025
 
-setInterval(
-  async () =>
-    ModeBasedAction.empty()
-      .buyAction(async () => await save().then(updateLeaderboard))
-      .do(),
-  60e3,
-);
+// Only autosave if NOT in iframe, as a save is interpreted as either the
+// creation of a new time step or a fork from the current one
+if (!inHdc2Instance()) {
+  setInterval(
+    async () =>
+      ModeBasedAction.empty()
+        .buyAction(async () => await save().then(updateLeaderboard))
+        .do(),
+    60e3,
+  );
+}
 
 // This doesnt have to be realtime
 setInterval(checkBuyables, 100);
-
-// @ts-expect-error
-window.richify = async () => {
-  for (let i = 0; i <= 10; i++) {
-    const f = i < 5 ? console.warn : console.error;
-
-    f(`${10 - i} seconds remain`);
-
-    await wait(1000);
-  }
-
-  // A fate worse than a wipe
-  // Put them into crippling debt and prevent wipes for (at least!) a day
-  hds.value -= 1e15;
-
-  // Permanently (ish) put hdnw out of sync with hds
-  hdnw.value -= 1e20;
-
-  // Oh you want to make back the debt? Good luck.
-  hdps.value -= 1e20;
-
-  const factor = 1000 * 60 * 60 * 24;
-  const daysTimeoutEndsIn =
-    wipeTimeoutEnd.value != null
-      ? wipeTimeoutEnd.value / factor - Date.now() / factor
-      : 0;
-
-  console.warn("Ends in", daysTimeoutEndsIn);
-
-  wipeTimeoutEnd.value =
-    (wipeTimeoutEnd.value ?? Date.now()) +
-    24 *
-    60 ** 2 *
-    1000 *
-    (1 + Number(wipeTimeoutEnd.value != null) + daysTimeoutEndsIn);
-  //                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  //                                                                                                      Repeat offense penalty
-
-  await save();
-
-  await notify(
-    {
-      title: "CHEATER",
-      body: `You tried to cheat and shall feel the consequences of your actions. You are now in crippling debt and cannot wipe your save for another 24 hours (it can be wiped at ${new Date(wipeTimeoutEnd.value!).toLocaleString()}).`,
-      prominence: NotificationProminence.Prominent,
-      dismissalMode: NotificationDismissalMode.Manual,
-    },
-    1000,
-  );
-};
-
-document.addEventListener("keydown", (ev) => {
-  if (ev.key === "_") {
-    // @ts-ignore-error
-    window.richify();
-  }
-});
 
 document.addEventListener("DOMContentLoaded", async () => {
   paytableFill();
   init();
 });
 
-export const grv = crypto.getRandomValues;
-
 import "./gambling/deter";
+import { ServerSentWorkerData } from "../../shared/types";
+

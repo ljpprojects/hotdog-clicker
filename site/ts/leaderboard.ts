@@ -23,7 +23,7 @@ export const leaderboard = () =>
     const dat = await makeWorkerReq(req);
 
     if (!dat.success && dat.error) {
-      console.error(`${dat.error}`);
+      console.error(dat.error);
 
       return [];
     }

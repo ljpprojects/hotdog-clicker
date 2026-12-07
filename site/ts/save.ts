@@ -12,6 +12,7 @@ import {
   hdnw,
   hdps,
   hds,
+  inHdc2Instance,
   plantationPrice,
   plantationsOwned,
   restaurantPrice,
@@ -388,6 +389,8 @@ export const load = async (fromReq?: ServerSentWorkerData) => {
 
   if (!res.success) {
     switch (res.error?.abbrev) {
+      // We do not need to check if we are in an instance here because in an
+      // instance this error is not possible
       case "EAUTH":
         await fetch("/auth");
         res = await makeWorkerReq(generateGet());
@@ -429,8 +432,8 @@ export const load = async (fromReq?: ServerSentWorkerData) => {
 
     enterBuyMode();
 
-    // And create a save
-    await save();
+    // And create a save (unless we are in an iframe)
+    if (!inHdc2Instance()) await save();
   }
 };
 

@@ -8,12 +8,6 @@ export const decimalPrecisionElementSet: SettingElementSet = {
   value: document.querySelector("#decimal-precision")!,
 }
 
-export const leaderboardPlacesElementSet: SettingElementSet = {
-  display: document.querySelector<HTMLSpanElement>("#ldbd-places-display")!,
-  value: document.querySelector("#ldbd-places")!,
-}
-
-export const soundsEnabledValue: HTMLInputElement = document.querySelector("#sounds-enabled")!;
 export const gamblingEnabledValue: HTMLInputElement = document.querySelector("#gambling-enabled")!;
 export const numberFormatValue: HTMLInputElement = document.querySelector("#number-format")!;
 
