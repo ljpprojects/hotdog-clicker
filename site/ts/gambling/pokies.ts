@@ -282,7 +282,7 @@ spinSlotsButton.addEventListener("click", async () => {
   pokiesWagerSlider.disabled = true;
 
   const wager = (pokiesWagerSlider.valueAsNumber / 100) * hdnw.value;
-  hds.value -= wager;
+  hds.setValue(hds.value - wager, "deduct-wager");
 
   spinSlotsButton.setAttribute("disabled", "true");
   spinSlotsButton.setAttribute("data-unbuyable", "true");

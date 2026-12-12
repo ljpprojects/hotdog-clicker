@@ -52,6 +52,8 @@ AI could never create this slop...
             <section class="card" id="stat">
                 <div>
                     <h2><span id="hds">0</span> hot dogs (hds)</h2>
+                    <!-- AS PART OF THE ALL NEW DEBT MANAGEMENT SYSTEM!!! -->
+                    <h2><span id="hddbts">0</span> hot dog debits (hddbts)</h2>
                     <h2>
                         <span id="hdps">0</span> hot dogs per second (hdps)
                     </h2>
@@ -521,11 +523,31 @@ AI could never create this slop...
                 aria-label="Open the lottery bingo menu" style="position: absolute">
                 <img src="/assets/keno.svg" width="100" draggable="false" />
             </button>
+            <button title="Debt Management System" id="dms-button" data-click-sound
+                data-hover-sound aria-label="Manage your debt">
+                <p style="font-size: 25px">Debt Management System</p>
+            </button>
             <button title="Complete Transition" id="complete-transition-button" class="hide" data-click-sound
                 data-hover-sound aria-label="Finish the save transition">
                 Finish Save Transition
             </button>
             <input type="submit" value="Close" id="close-main-menu" data-click-sound data-hover-sound data-button />
+        </form>
+    </dialog>
+
+    <dialog id="dms-menu" class="menu" data-alert-sound>
+        <form method="dialog">
+            <b>Debt Management System</b>
+            <p>Your owed debits are: <span id="dms-hddbts">0.00</span></p>
+            <p>
+                Repayment amount (percentage of hds):
+                <span id="dms-repayment-display">0</span>
+            </p>
+            <input type="range" min="0.1" max="100" class="wager-slider" id="dms-repayment-slider" step="0.1" />
+            <button id="dms-repay" onclick="return false;" data-button data-click-sound data-hover-sound>
+                Make repayment
+            </button>
+            <input type="submit" value="Cancel" data-button data-click-sound data-hover-sound />
         </form>
     </dialog>
 

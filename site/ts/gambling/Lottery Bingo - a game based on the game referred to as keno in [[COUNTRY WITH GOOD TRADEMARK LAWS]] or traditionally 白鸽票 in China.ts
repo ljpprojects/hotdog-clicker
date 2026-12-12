@@ -301,7 +301,7 @@ export const kenoStart = async () => {
   enterFreezeMode();
 
   // deduct wager
-  hds.value -= kenoState.wager;
+  hds.setValue(hds.value - kenoState.wager, "deduct-wager");
 
   if (!inHdc2Instance()) await save();
 

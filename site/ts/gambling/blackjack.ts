@@ -512,7 +512,8 @@ const stand = async () => {
 const double = async () => {
   // Double wager
 
-  hds.value -= blackjackState.wager;
+  hds.setValue(hds.value - blackjackState.wager, "deduct-wager");
+
   if (!inHdc2Instance()) await save();
   blackjackState.wager *= 2;
 
@@ -544,7 +545,8 @@ const split = async () => {
 
   // Deduct wager for the split hand
 
-  hds.value -= blackjackState.wager;
+  hds.setValue(hds.value - blackjackState.wager, "deduct-wager");
+
   if (!inHdc2Instance()) await save();
 
   blackjackState.playerHand.value = [

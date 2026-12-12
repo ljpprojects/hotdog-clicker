@@ -9,6 +9,7 @@ import {
   factoryPrice,
   franchisePrice,
   franchisesOwned,
+  hddbts,
   hdnw,
   hdps,
   hds,
@@ -193,6 +194,11 @@ export interface HDCSaveData extends HDCGeneralSave {
   hdc: number;
 
   /**
+   * The user's hot dog debits
+   */
+  hddbts: number;
+
+  /**
    * The amount of Hot Dogs per second the user gets (Hot Dogs Per Second)
    */
   hdps: number;
@@ -228,6 +234,7 @@ export interface HDCSaveData extends HDCGeneralSave {
 export const DEFAULT_SAVE_DATA: HDCSaveData = {
   edition: SAVE_EDITION,
   hdc: 0,
+  hddbts: 0,
   hdps: 0,
   hdnw: 0,
   ownedButchers: 0,
@@ -271,6 +278,7 @@ export const compileSave = (): HDCSaveData => {
   let save: HDCSaveData = {
     edition: SAVE_EDITION,
     hdc: hds.value,
+    hddbts: hddbts.value,
     hdps: hdps.value,
     ownedButchers: butchersOwned.value,
     ownedStands: standsOwned.value,
@@ -331,6 +339,7 @@ export const loadFromSave = (saveData: HDCSaveData) => {
   wipeTimeoutEnd.value = saveData.wipeTimeoutEnd ?? null;
 
   hds.value = NaNNullCoerce(saveData.hdc, 0);
+  hddbts.value = NaNNullCoerce(saveData.hddbts, 0);
   hdps.value = NaNNullCoerce(saveData.hdps, 0);
 
   butchersOwned.value = NaNNullCoerce(saveData.ownedButchers, 0);

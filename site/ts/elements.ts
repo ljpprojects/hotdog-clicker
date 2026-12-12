@@ -1,5 +1,6 @@
 export const hdpsElement = document.getElementById("hdps")!;
 export const hdsElement = document.getElementById("hds")!;
+export const hddbtsElement = document.getElementById("hddbts")!;
 export const hdnwElement = document.getElementById("hdnw")!;
 export const wealthinessElement = document.getElementById("wealthiness")!;
 
@@ -53,6 +54,7 @@ export const openGamblingButton = document.getElementById(
   "open-gambling-button",
 )!;
 export const closeMainMenuButton = document.getElementById("close-main-menu")!;
+export const openDmsButton = document.getElementById("dms-button")!;
 export const completeSaveTransitionButton = document.getElementById(
   "complete-transition-button",
 )!;
@@ -202,3 +204,13 @@ export const liquidationRemainingElement = document.getElementById(
 
 export const customCursor: HTMLImageElement =
   document.querySelector("#custom-cursor")!;
+
+export const dmsHddbtsDisplay = document.getElementById("dms-hddbts")!;
+export const dmsRepaymentDisplay = document.getElementById("dms-repayment-display")!;
+export const dmsRepaymentSlider: HTMLInputElement =
+  document.querySelector("#dms-repayment-slider")!;
+
+export const dmsRepayButton = document.getElementById("dms-repay")!;
+
+export const dmsDialog: HTMLDialogElement =
+  document.querySelector("#dms-menu")!;

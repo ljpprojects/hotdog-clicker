@@ -15,10 +15,12 @@ import {
   factoryPriceElement,
   franchisePriceElement,
   franchisesOwnedElement,
+  hddbtsElement,
   hdnwElement,
   hdpsElement,
   hdsElement,
   notificationProminentSet,
+  openDmsButton,
   openGamblingButton,
   plantationPriceElement,
   plantationsOwnedElement,
@@ -151,6 +153,13 @@ export const hds = new GeneralBinding<number, number>({
   setfn(to: number, dispatcher?: string) {
     if (hdsIncTimeoutEnd > Date.now() && dispatcher === "btn-click") return;
 
+    if (to < 0 && dispatcher !== "deduct-wager") {
+      // Set value to zero and add the negative hds as debits
+      this.value = 0;
+      hddbts.value = -to;
+      return;
+    }
+
     const prev = this.value ?? 0;
     this.value = to;
 
@@ -164,6 +173,44 @@ export const hds = new GeneralBinding<number, number>({
 
     if (dispatcher === "btn-click")
       hdsIncTimeoutEnd = Date.now() + 1000 / HD_CLICKS_PER_SEC;
+  },
+
+  getfn(): number {
+    return this.value!;
+  },
+});
+
+/**
+ * The user's hot dog debits, as part of the debt management system. When your
+ * hds would be negative, they are transfered here as debits. They are paid
+ * off in the main menu. The DMS is fundamentally a softlock prevention system
+ * (allowing progression even with massive debt)
+ */
+export const hddbts = new GeneralBinding<number, number>({
+  backing: 0,
+
+  setfn(to: number, dispatcher?: string) {
+    if (hdsIncTimeoutEnd > Date.now() && dispatcher === "btn-click") return;
+
+    const prev = this.value ?? 0;
+    this.value = to;
+
+    ModeBasedAction.empty()
+      .actionForAllBut([Mode.TRANSITION_MODE], () =>
+        hdnw.setValue(hdnw.getValue() + Math.SQRT2 * (prev - to), "hddbts-change"),
+      )
+      .do();
+
+    if (prev === 0) {
+      notify({
+        body: "You have acquired new debt!",
+        prominence: NotificationProminence.Banner,
+        dismissalMode: NotificationDismissalMode.Automatic,
+        dismissalTimeMs: 5000,
+      }, 5000);
+    }
+
+    hddbtsElement.textContent = formatter.value.format(to);
   },
 
   getfn(): number {
@@ -740,6 +787,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   init();
 });
 
+openDmsButton.addEventListener("click", () => showDms());
+
 import "./gambling/deter";
 import { ServerSentWorkerData } from "../../shared/types";
+import "./dms";import { showDms } from "./dms";
 
