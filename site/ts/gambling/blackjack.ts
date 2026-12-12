@@ -603,7 +603,7 @@ bjDealButton.addEventListener("click", async () => {
   enterFreezeMode();
 
   // Deduct the wager (make it less viable an aop)
-  hds.value -= blackjackState.wager;
+  hds.setValue(hds.value - blackjackState.wager, "deduct-wager");
 
   // Save to prevent people from just reloading if their hand is bad
   if (!inHdc2Instance()) await save();

@@ -154,6 +154,8 @@ export const hds = new GeneralBinding<number, number>({
     if (hdsIncTimeoutEnd > Date.now() && dispatcher === "btn-click") return;
 
     if (to < 0 && dispatcher !== "deduct-wager") {
+      console.trace("D", dispatcher);
+
       // Set value to zero and add the negative hds as debits
       this.value = 0;
       hddbts.value = -to;
