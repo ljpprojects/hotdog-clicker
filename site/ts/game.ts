@@ -158,7 +158,7 @@ export const hds = new GeneralBinding<number, number>({
 
       // Set value to zero and add the negative hds as debits
       this.value = 0;
-      hddbts.value = -to;
+      hddbts.value += -to;
       return;
     }
 
