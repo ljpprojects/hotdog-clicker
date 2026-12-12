@@ -375,6 +375,8 @@ const hit = () => {
 };
 
 const stand = async () => {
+  if (!blackjackState.playerCanPlay) throw "Need to be in a playable state to stand (so what if I only now found this glitch?)";
+
   console.log("Split hands length", blackjackState.splitHands.value.length);
 
   // Check if we have any split hands to play
@@ -419,9 +421,10 @@ const stand = async () => {
       bjDoubleButton.classList.remove("hide");
       bjStandButton.classList.remove("hide");
 
-      // Enable the hit & double button
+      // Enable the buttons
       bjHitButton.disabled = false;
       bjDoubleButton.disabled = false;
+      bjStandButton.disabled = false;
 
       // Hope for the best?
 
@@ -440,9 +443,10 @@ const stand = async () => {
     }
   }
 
-  // Disable the hit & double button
+  // Disable the buttons
   bjHitButton.disabled = true;
   bjDoubleButton.disabled = true;
+  bjStandButton.disabled = true;
 
   // Hide all buttons
   bjHitButton.classList.add("hide");
@@ -610,9 +614,10 @@ bjDealButton.addEventListener("click", async () => {
   bjDoubleButton.classList.remove("hide");
   bjStandButton.classList.remove("hide");
 
-  // Enable the hit & double button
+  // Enable the buttons
   bjHitButton.disabled = false;
   bjDoubleButton.disabled = false;
+  bjStandButton.disabled = false;
 
   // Show the game dialog
   bjGameDialog.showModal();

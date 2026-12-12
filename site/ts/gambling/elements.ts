@@ -8,8 +8,10 @@ export const bjHitButton: HTMLButtonElement =
   document.querySelector("#bj-hit-button")!;
 export const bjDoubleButton: HTMLButtonElement =
   document.querySelector("#bj-double-button")!;
-export const bjSplitButton = document.getElementById("bj-split-button")!;
-export const bjStandButton = document.getElementById("bj-stand-button")!;
+export const bjStandButton: HTMLButtonElement =
+  document.querySelector("#bj-stand-button")!;
+export const bjSplitButton: HTMLButtonElement =
+  document.querySelector("#bj-split-button")!;
 
 export const bjWagerDisplay = document.getElementById("bj-wager-display")!;
 export const bjWagerSlider: HTMLInputElement =
