@@ -242,6 +242,8 @@ export const calculatePayout = async () => {
   const payout = kenoState.wager * multiplier;
   hds.value += payout;
 
+  hds.runSet();
+
   if (matches.length === toMatch && toMatch >= 7) {
     // JACKPOT
     await notify(

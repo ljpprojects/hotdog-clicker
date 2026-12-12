@@ -341,6 +341,7 @@ spinSlotsButton.addEventListener("click", async () => {
 
       enterBuyMode();
       loadFromSave(shadowSave);
+      hds.runSet();
 
       pokiesWagerSlider.disabled = false;
       updatePokiesWagerDisplay();

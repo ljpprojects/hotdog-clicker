@@ -235,6 +235,8 @@ const calculatePayout = async () => {
 
       break;
   }
+
+  hds.runSet();
 };
 
 export let blackjackState: BlackJackState = {
